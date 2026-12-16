@@ -1,0 +1,398 @@
+@import 'tailwindcss' source('../');
+@import '@fontsource-variable/space-grotesk';
+
+@theme {
+  --color-abyss: #020b18;
+  --color-navy: #061d35;
+  --color-ocean: #063b55;
+  --color-cyan: #00c8d9;
+  --color-glow: #72e8e3;
+  --color-foam: #e9f5f5;
+  --color-mist: #a9c6cf;
+
+  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(3.4rem, 10.6vw, 11.5rem);
+  --text-title: clamp(2.5rem, 6.2vw, 6.75rem);
+  --text-heading: clamp(2rem, 3.9vw, 4.1rem);
+  --text-lead: clamp(1.125rem, 1.35vw, 1.4rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spacing-gutter: clamp(1.25rem, 4.2vw, 5rem);
+}
+
+@layer base {
+  html {
+    background: var(--color-abyss);
+    color: var(--color-foam);
+    color-scheme: dark;
+    scrollbar-color: #0d5266 var(--color-abyss);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-abyss);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-glow);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Keeps descenders visible while headline lines slide out from their mask. */
+.split-line {
+  padding-block: 0.06em 0.12em;
+  margin-block: -0.06em -0.12em;
+}
+
+/* The still water behind (and, without WebGL, instead of) the 3D scene. */
+.still-ocean {
+  background:
+    radial-gradient(90% 70% at 66% -12%, rgb(18 128 148 / 0.75), transparent 70%),
+    linear-gradient(#07435f, #061d35 46%, #020b18);
+}
+
+.glass {
+  background: linear-gradient(160deg, rgb(6 42 64 / 0.72), rgb(2 11 24 / 0.84));
+  box-shadow:
+    inset 0 0 0 1px rgb(114 232 227 / 0.14),
+    inset 0 1px 0 rgb(233 245 245 / 0.12);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* Buttons: light wells up from wherever the pointer enters. */
+.btn {
+  --x: 50%;
+  --y: 100%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.4s,
+    box-shadow 0.5s;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x);
+  top: var(--y);
+  width: 2.2em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 0.75s var(--ease-out-expo);
+}
+.btn svg {
+  transition: translate 0.5s var(--ease-out-expo);
+}
+.btn-primary {
+  background: var(--color-cyan);
+  color: var(--color-abyss);
+}
+.btn-primary::before {
+  background: var(--color-foam);
+}
+.btn-secondary {
+  color: var(--color-foam);
+  background: rgb(2 11 24 / 0.28);
+  box-shadow: inset 0 0 0 1px rgb(233 245 245 / 0.38);
+}
+.btn-secondary::before {
+  background: var(--color-glow);
+}
+.btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover::before {
+    scale: 22;
+  }
+  .btn-secondary:hover {
+    color: var(--color-abyss);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 10px 44px -10px rgb(0 200 217 / 0.65);
+  }
+  .btn:hover svg {
+    translate: 4px 0;
+  }
+  .btn[data-arrow='down']:hover svg {
+    translate: 0 4px;
+  }
+}
+
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link:hover,
+.link[aria-current] {
+  background-size: 100% 1px;
+}
+
+/* Form fields */
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(169 198 207 / 0.45);
+  color: var(--color-foam);
+  font-size: 1.0625rem;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.field input:hover,
+.field textarea:hover {
+  border-color: rgb(233 245 245 / 0.75);
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-glow);
+  box-shadow: 0 1px 0 var(--color-glow);
+}
+.field [aria-invalid='true'] {
+  border-color: #ffb4a2;
+}
+.field input:autofill {
+  -webkit-text-fill-color: var(--color-foam);
+  transition: background-color 99999s;
+}
+
+/* Packages: four kinds of water */
+.water {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgb(233 245 245 / 0.12);
+}
+.water::before,
+.water::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.water::after {
+  transition:
+    opacity 0.8s,
+    translate 1.6s var(--ease-out-expo);
+}
+.water-coastal {
+  color: #02202c;
+}
+.water-coastal::before {
+  background: linear-gradient(172deg, #a6f3ee, #43cfd3 42%, #0a8ea6);
+}
+.water-coastal::after {
+  inset: -20%;
+  background:
+    radial-gradient(60% 9% at 30% 20%, rgb(255 255 255 / 0.75), transparent 70%),
+    radial-gradient(46% 6% at 74% 34%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(52% 7% at 40% 50%, rgb(255 255 255 / 0.35), transparent 70%);
+  rotate: -14deg;
+  animation: swell 9s ease-in-out infinite alternate;
+}
+.water-abyss::before {
+  background: linear-gradient(176deg, #0c6f92, #074867 38%, #062a48);
+}
+.water-abyss::after {
+  inset: -10% -30%;
+  background: repeating-linear-gradient(104deg, transparent 0 9%, rgb(114 232 227 / 0.16) 12%, transparent 17%);
+  mask: linear-gradient(#000, transparent 72%);
+  animation: swell 13s ease-in-out infinite alternate;
+}
+.water-trench::before {
+  background: radial-gradient(90% 46% at 50% 112%, #07465c, transparent), linear-gradient(#04182b, #010610);
+}
+.water-trench::after {
+  background-image:
+    radial-gradient(circle at 33% 41%, #e9f5f5 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 64% 22%, #72e8e3 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 5% 54%, #72e8e3 0 1.8px, rgb(0 200 217 / 0.28) 2.9px, transparent 9.0px),
+    radial-gradient(circle at 10% 31%, #72e8e3 0 1.8px, rgb(0 200 217 / 0.28) 2.9px, transparent 9.0px),
+    radial-gradient(circle at 38% 25%, #72e8e3 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 30% 6%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 27% 24%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 83% 96%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 80% 46%, #00c8d9 0 1.3px, rgb(0 200 217 / 0.28) 2.1px, transparent 6.5px),
+    radial-gradient(circle at 25% 34%, #72e8e3 0 1.3px, rgb(0 200 217 / 0.28) 2.1px, transparent 6.5px),
+    radial-gradient(circle at 14% 73%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 40% 76%, #00c8d9 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 55% 57%, #72e8e3 0 1.8px, rgb(0 200 217 / 0.28) 2.9px, transparent 9.0px),
+    radial-gradient(circle at 58% 60%, #00c8d9 0 0.8px, rgb(0 200 217 / 0.28) 1.3px, transparent 4.0px),
+    radial-gradient(circle at 42% 36%, #72e8e3 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 8% 62%, #e9f5f5 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 92% 46%, #00c8d9 0 0.8px, rgb(0 200 217 / 0.28) 1.3px, transparent 4.0px),
+    radial-gradient(circle at 11% 55%, #e9f5f5 0 0.8px, rgb(0 200 217 / 0.28) 1.3px, transparent 4.0px),
+    radial-gradient(circle at 38% 26%, #e9f5f5 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 78% 44%, #00c8d9 0 1.8px, rgb(0 200 217 / 0.28) 2.9px, transparent 9.0px),
+    radial-gradient(circle at 44% 15%, #00c8d9 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 38% 77%, #00c8d9 0 1.8px, rgb(0 200 217 / 0.28) 2.9px, transparent 9.0px),
+    radial-gradient(circle at 18% 45%, #72e8e3 0 0.8px, rgb(0 200 217 / 0.28) 1.3px, transparent 4.0px),
+    radial-gradient(circle at 61% 6%, #72e8e3 0 0.6px, rgb(0 200 217 / 0.28) 1.0px, transparent 3.0px),
+    radial-gradient(circle at 92% 13%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px),
+    radial-gradient(circle at 5% 44%, #72e8e3 0 1px, rgb(0 200 217 / 0.28) 1.6px, transparent 5.0px);
+  mask: linear-gradient(transparent 8%, #000 90%);
+  opacity: 0.6;
+  animation: glimmer 5s ease-in-out infinite alternate;
+}
+.water-custom {
+  backdrop-filter: blur(3px);
+  box-shadow: inset 0 0 0 1px rgb(114 232 227 / 0.55);
+}
+.water-custom::before {
+  background: linear-gradient(rgb(6 59 85 / 0.2), rgb(2 11 24 / 0.6));
+}
+.water-custom::after {
+  background: radial-gradient(60% 34% at 50% 100%, rgb(0 200 217 / 0.5), transparent);
+  opacity: 0.55;
+  animation: glimmer 6s ease-in-out infinite alternate;
+}
+@keyframes swell {
+  to {
+    translate: 6% 4%;
+  }
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@keyframes wash {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes sink {
+  0% {
+    translate: 0 -100%;
+  }
+  60%,
+  100% {
+    translate: 0 100%;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(2 11 24 / 0.82);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Header: a sheet of water. The tint and lowered brightness keep the logo and
+   links readable when white headlines or the turquoise card pass beneath. */
+.water-glass {
+  --glass: blur(18px) saturate(1.7) brightness(0.5);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(rgb(6 70 98 / 0.5), rgb(6 36 62 / 0.55));
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+  box-shadow:
+    inset 0 1px 0 rgb(233 245 245 / 0.14),
+    inset 0 -1px 0 rgb(114 232 227 / 0.42),
+    inset 0 -10px 14px -10px rgb(114 232 227 / 0.3);
+  transition: opacity 0.3s;
+}
+.water-glass-refract {
+  --glass: blur(12px) url(#water-refraction) saturate(1.7) brightness(0.5);
+}
+/* Light drifting across the surface. */
+.water-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0 -50%;
+  background:
+    radial-gradient(22% 60% at 30% 0%, rgb(114 232 227 / 0.2), transparent),
+    radial-gradient(16% 50% at 62% 100%, rgb(114 232 227 / 0.16), transparent);
+  animation: glass-drift 14s ease-in-out infinite alternate;
+}
+@keyframes glass-drift {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(16%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-glass::after {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .water-glass {
+    --glass: none;
+    background: var(--color-navy);
+  }
+}
